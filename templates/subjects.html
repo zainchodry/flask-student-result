@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Subjects - Student Result Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="text-center mb-4">Manage Subjects</h2>
+
+    <div class="row">
+        <!-- Subject Form -->
+        <div class="col-md-5">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Add Subject</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+
+                        <div class="mb-3">
+                            {{ form.name.label(class="form-label") }}
+                            {{ form.name(class="form-control", placeholder="Enter subject name") }}
+                        </div>
+
+                        <div class="d-grid">
+                            {{ form.submit(class="btn btn-success") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subject List -->
+        <div class="col-md-7">
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Subjects List</h5>
+                </div>
+                <ul class="list-group list-group-flush">
+                    {% for s in subjects %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span class="fw-bold">{{ s.name }}</span>
+                        </li>
+                    {% else %}
+                        <li class="list-group-item text-center text-muted">No subjects available.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

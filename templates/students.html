@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Students - Student Result Management{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="text-center mb-4">Manage Students</h2>
+
+    <div class="row">
+        <!-- Student Form -->
+        <div class="col-md-5">
+            <div class="card shadow mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Add Student</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        
+                        <div class="mb-3">
+                            {{ form.name.label(class="form-label") }}
+                            {{ form.name(class="form-control", placeholder="Enter student name") }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.roll_no.label(class="form-label") }}
+                            {{ form.roll_no(class="form-control", placeholder="Enter roll number") }}
+                        </div>
+                        
+                        <div class="mb-3">
+                            {{ form.class_name.label(class="form-label") }}
+                            {{ form.class_name(class="form-control", placeholder="Enter class name") }}
+                        </div>
+                        
+                        <div class="d-grid">
+                            {{ form.submit(class="btn btn-success") }}
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Student List -->
+        <div class="col-md-7">
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Students List</h5>
+                </div>
+                <ul class="list-group list-group-flush">
+                    {% for s in students %}
+                        <li class="list-group-item d-flex justify-content-between align-items-center">
+                            <span><strong>{{ s.name }}</strong> (Roll No: {{ s.roll_no }}, Class: {{ s.class_name }})</span>
+                        </li>
+                    {% else %}
+                        <li class="list-group-item text-center text-muted">No students available.</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
